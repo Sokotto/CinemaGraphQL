@@ -14,8 +14,8 @@ namespace GraphQLProject.Server.Data
             var movie = new Movie { Title = "Matrix" };
             var hall = new Hall { Name = "Hall 1", TotalSeats = 10 };
 
-            db.Movies.Add(movie);
-            db.Halls.Add(hall);
+            db.Add(movie);
+            db.Add(hall);
 
             var session = new Session
             {
@@ -25,15 +25,15 @@ namespace GraphQLProject.Server.Data
                 TicketPrice = 10
             };
 
-            db.Sessions.Add(session);
+            db.Add(session);
 
-            for (int i = 1; i <= hall.TotalSeats; i++)
+            for (int i = 1; i <= 10; i++)
             {
                 db.Tickets.Add(new Ticket
                 {
                     Session = session,
                     SeatNumber = i,
-                    IsSold = i % 2 == 0 // половина продана
+                    IsSold = i % 2 == 0
                 });
             }
 

@@ -1,0 +1,37 @@
+﻿@page "/"
+@using GraphQL
+@using GraphQL.Client.Http
+@inject GraphQLHttpClient client
+
+<h3>Свободные места</h3>
+
+<button @onclick="LoadData">Загрузить</button>
+
+<ul>
+    @foreach (var seat in seats)
+    {
+        <li>Место: @seat</li>
+    }
+</ul>
+
+@code {
+    List<int> seats = new();
+
+    async Task LoadData()
+    {
+        var request = new GraphQLRequest
+        {
+            Query = @"query {
+                getFreeSeats(sessionId: 1)
+            }"
+        };
+
+        var response = await client.SendQueryAsync<ResponseType>(request);
+        seats = response.Data.getFreeSeats;
+    }
+
+    public class ResponseType
+    {
+        public List<int> getFreeSeats { get; set; }
+    }
+}

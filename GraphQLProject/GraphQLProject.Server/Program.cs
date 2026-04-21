@@ -19,6 +19,16 @@ using (var scope = app.Services.CreateScope())
     SeedData.Init(db);
 }
 
-app.MapGraphQL();
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
+app.UseCors();
+app.MapGraphQL();
 app.Run();

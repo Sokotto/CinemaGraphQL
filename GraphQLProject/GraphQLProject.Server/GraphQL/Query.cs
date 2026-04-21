@@ -9,29 +9,16 @@ namespace GraphQLProject.Server.GraphQL
     public class Query
     {
         // 1. Репертуар
-        public IQueryable<Session> GetSessions(
-            [Service] CinemaDbContext db,
-            DateTime from,
-            DateTime to)
-        {
-            return db.Sessions.Where(s => s.StartTime >= from && s.StartTime <= to);
-        }
+        public IQueryable<Session> GetSessions(DateTime from, DateTime to, [Service] CinemaDbContext db)
+        => db.Sessions.Where(s => s.StartTime >= from && s.StartTime <= to);
 
         // Свободные места
         public IEnumerable<int> GetFreeSeats(int sessionId, [Service] CinemaDbContext db)
-        {
-            return db.Tickets
-                .Where(t => t.SessionId == sessionId && !t.IsSold)
-                .Select(t => t.SeatNumber);
-        }
+        => db.Tickets.Where(t => t.SessionId == sessionId && !t.IsSold).Select(t => t.SeatNumber);
 
         // Занятые места
         public IEnumerable<int> GetBusySeats(int sessionId, [Service] CinemaDbContext db)
-        {
-            return db.Tickets
-                .Where(t => t.SessionId == sessionId && t.IsSold)
-                .Select(t => t.SeatNumber);
-        }
+        => db.Tickets.Where(t => t.SessionId == sessionId && t.IsSold).Select(t => t.SeatNumber);
 
         // Фильмы за сутки
         public IEnumerable<Movie> GetMoviesByDay(DateTime date, [Service] CinemaDbContext db)
@@ -46,16 +33,16 @@ namespace GraphQLProject.Server.GraphQL
         public decimal GetSoldTicketsSum(int sessionId, [Service] CinemaDbContext db)
         {
             var session = db.Sessions.Find(sessionId);
-            var sold = db.Tickets.Count(t => t.SessionId == sessionId && t.IsSold);
-            return sold * session.TicketPrice;
+            var count = db.Tickets.Count(t => t.SessionId == sessionId && t.IsSold);
+            return count * session.TicketPrice;
         }
 
         // Стоимость непроданных
         public decimal GetUnsoldTicketsSum(int sessionId, [Service] CinemaDbContext db)
         {
             var session = db.Sessions.Find(sessionId);
-            var unsold = db.Tickets.Count(t => t.SessionId == sessionId && !t.IsSold);
-            return unsold * session.TicketPrice;
+            var count = db.Tickets.Count(t => t.SessionId == sessionId && !t.IsSold);
+            return count * session.TicketPrice;
         }
 
         // За период
