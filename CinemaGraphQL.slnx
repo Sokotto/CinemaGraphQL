@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GraphQLClient/GraphQLClient.csproj" />
+  <Project Path="GraphQLProject/GraphQLProject.AppHost/GraphQLProject.AppHost.csproj" Id="3f0b6385-e8db-48ca-9055-f6c914a97b10" />
+  <Project Path="GraphQLProject/GraphQLProject.Server/GraphQLProject.Server.csproj" />
+</Solution>
